@@ -32,7 +32,11 @@ fi
 if [ -n "$username" ]; then
     if ! $ROOTCMD getent passwd $username ; then
 	$ROOTCMD adduser --disabled-password --gecos "$username" $username
-	$ROOTCMD usermod -p "$USERPW" $username
+        if [ -n "$USERPW" ]; then
+	    $ROOTCMD usermod -p "$USERPW" $username
+        else
+	    $ROOTCMD usermod -L $username
+        fi
 	if [ -z "$ROOTPW" ]; then
 	    # enable sudo for user, if no root PW was set
 	    $ROOTCMD usermod -aG sudo $username
