@@ -30,8 +30,6 @@ if [ X"$(stat -c '%s' $target/etc/machine-id 2>/dev/null)"  = X0 ] && [ -f $targ
     $ROOTCMD systemd-machine-id-setup
 fi
 
-fai-link /etc/mtab ../proc/self/mounts
-
 rm -f $target/etc/dpkg/dpkg.cfg.d/unsafe-io
 
 if [ -d /etc/fai ]; then
